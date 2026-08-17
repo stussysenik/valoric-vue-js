@@ -1,0 +1,4 @@
+{
+  "name": "commitlint",
+  "extends": ["@commitlint/config-conventional"]
+}

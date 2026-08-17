@@ -1,0 +1,49 @@
+schema: spec-driven
+
+context: |
+  Valoric for Vue.js — the Vue specialist kernel. A generative component OS.
+
+  Valoric is a visual compiler where components are a strict typed IR, every
+  mutation is an event in a user-owned ledger, and Vue.js is the primary
+  compilation target. The kernel is tiny (~100 word lexicon). Richness comes
+  from composition, never from widening the primitives.
+
+  Philosophy:
+  - **Kernel is the product.** Every package is a loadable capability.
+  - **Chargeable from day one.** Revenue seams (billing, seats, usage) are
+    designed in, never retrofitted.
+  - **Generation proposes, grammar disposes.** AI returns bytes; the parser
+    judges. A proposal cannot widen the algebra.
+  - **Vue.js is the specialist.** This kernel is optimized for Vue 3 SFC
+    output — not a generic multi-target compiler. Vue is the first-class
+    citizen; other targets are future rows.
+  - **Hybrid AI.** BYOK for individuals, managed provider for teams (B2B upsell).
+  - **Seat + usage billing.** Monthly seats ($40-200/mo) + metered tokens.
+  - **Falsifiers, not reviewers.** Every change names its gate. No prose as proof.
+
+  Product phases:
+  - **Act Zero**: Generative Vue component builder (individuals, BYOK).
+  - **Act One**: Team workspaces, seats, billing (B2B).
+  - **Act Two**: Agent IDE surface, component marketplace.
+
+  Design lineage: Figma scene graph, tldraw reactive store, Linear density,
+  levelsio minimalism, microconf B2B SaaS patterns.
+
+  Roles:
+  - Teacher sessions author specs only — zero code.
+  - Student sessions implement exactly one approved change, task by task.
+  - A spec must be self-contained: implementable by a model that never saw
+    the originating conversation.
+
+rules:
+  proposal:
+    - Include "Non-goals" section
+    - One subsystem per change — decompose rather than bundle
+    - Name decision dependencies where applicable
+  specs:
+    - Define public interfaces as discriminated unions, option over sentinel
+    - Every requirement testable with GIVEN/WHEN/THEN scenarios
+    - Ledger/IR serialization requires canonical byte-stable form + round-trip tests
+  tasks:
+    - Small, independently verifiable steps
+    - Each task completable in a single focused session
