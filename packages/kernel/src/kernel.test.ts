@@ -139,7 +139,7 @@ describe('serialization', () => {
   });
 
   it('serialization is canonical — byte-identical across runs', () => {
-    const app = corpus.hero;
+    const app = corpus.hero!;
     expect(serialize(app)).toBe(serialize(app));
   });
 
