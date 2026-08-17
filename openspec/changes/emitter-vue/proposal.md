@@ -1,6 +1,6 @@
 # Proposal: emitter-vue — the Vue 3 SFC compilation target
 
-> Depends on: **kernel** (built, gate-green).
+> Depends on: **kernel** (built, gate-green — commit d244e72).
 
 ## Why
 
@@ -11,17 +11,26 @@ Vue is the specialist target, not an afterthought. The emitter produces idiomati
 ## What Changes
 
 - **SFC emitter** — `emitVue(app)` produces a complete `.vue` file: `<template>`, `<script setup lang="ts">`, `<style scoped>`.
-- **Node-to-Vue mapping** — Each `NodeKind` maps to its Vue template equivalent (text → `<p>`, button → `<button>`, input → `<input>`, etc.). Spatial fields (x, y, w, h) map to scoped style with CSS grid/flexbox.
-- **Props derivation** — Text content, href, src become typed props in `<script setup>`. The emitter generates the `defineProps<{}>` interface from the IR.
-- **Style generation** — Scoped CSS from parametric fields. Token-aware: colors, spacing, typography reference the design system scale, never raw values.
-- **Composable output** — Complex nodes (list, form, grid) emit with `v-for`, `@submit`, proper Vue patterns.
+- **Tag-driven element mapping** — The `tag` field on each node determines the HTML element (`h1`, `button`, `a`, `section`, etc.). NodeKind is the semantic role; `tag` is the literal element. This lets one NodeKind (`text`) render as different elements (`h1`, `h2`, `h3`, `p`) based on its `tag`.
+- **Props derivation** — Fields that vary per-instance (text, href, src) become typed props in `<script setup>`. Structural fields (`tag`, `x`, `y`, `w`, `h`) do NOT become props.
+- **Scoped style generation** — Spatial fields (`x`, `y`, `w`, `h`) map to CSS custom properties. No raw hex/px literals — the emitter is design-system-agnostic and outputs `var(--*)` references.
+- **Grammar-gated** — `emitVue` calls `validate` from kernel first. Invalid IR returns a `Refusal`, never a partial SFC.
 
 ## Capabilities
 
-- `emitterVue(app)` — IR → `.vue` SFC string
-- `emitComponent(node)` — single node → Vue template fragment
-- `emitProps(app)` — IR → TypeScript props interface
-- `emitStyles(app)` — IR → scoped CSS string
+- `emitVue(app: App): string | Refusal` — IR → complete `.vue` SFC string, or Refusal on invalid input
+- `emitTemplate(nodeById: Map<string, Node>, rootId: string): string` — IR tree → Vue template markup
+- `emitScript(app: App): string` — IR → `<script setup lang="ts">` with typed props
+- `emitStyle(app: App): string` — IR → `<style scoped>` with CSS custom properties
+
+## Dependency Contract
+
+`@valoric/emitter-vue` imports from `@valoric/kernel`:
+- Types: `App`, `Node`, `NodeKind`, `FieldValue`, `Refusal`
+- Constants: `REQUIRED_FIELDS`, `SPATIAL_FIELDS`
+- Functions: `validate`
+
+No kernel internals are duplicated. The emitter is a pure projection of kernel types.
 
 ## Non-goals
 
@@ -29,3 +38,13 @@ Vue is the specialist target, not an afterthought. The emitter produces idiomati
 - Runtime component registry — component-registry owns that.
 - SSR output — deploy owns server-side concerns.
 - Source maps — v1 concern.
+- Design token values — the emitter outputs `var(--*)` references, never resolved tokens. Design-system owns token resolution.
+
+## Decision: tag vs NodeKind
+
+The `tag` field is the source of truth for the HTML element. NodeKind is the semantic role used for:
+1. Exhaustiveness checking (every kind must have handling)
+2. Behavioral annotations (button → `@click` handler stub, link → `:href` binding, form → `@submit`)
+3. Accessibility defaults (landmark roles, aria attributes)
+
+This decision is reversible if we later want NodeKind to fully determine the element, but the corpus fixtures (text→h1/h2/h3) make `tag` the correct primary driver today.
