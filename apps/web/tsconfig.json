@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@valoric/kernel": ["../../packages/kernel/src/index.ts"],
+      "@valoric/emitter-vue": ["../../packages/emitter-vue/src/index.ts"],
+      "@valoric/generative-loop": ["../../packages/generative-loop/src/index.ts"],
+      "@valoric/design-system": ["../../packages/design-system/src/index.ts"],
+      "@valoric/agent-sdk": ["../../packages/agent-sdk/src/index.ts"],
+      "@valoric/shared": ["../../packages/shared/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", "env.d.ts"]
+}

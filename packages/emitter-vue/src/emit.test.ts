@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emitVue, emitTemplate, emitScript, emitStyle } from './emit.js';
+import { emitVue, emitTemplate, emitStyle } from './emit.js';
 import { corpus } from '@valoric/kernel';
 import type { App, Refusal } from '@valoric/kernel';
 
@@ -46,10 +46,10 @@ describe('emitVue', () => {
 });
 
 describe('tag-driven element mapping', () => {
-  it('text node with tag h1 renders as h1', () => {
+  it('text node with tag h1 renders as h1 with class', () => {
     const result = emitVue(fix('hero'));
     if (typeof result !== 'string') throw new Error('expected string');
-    expect(result).toContain('<h1 id="hero-text">');
+    expect(result).toContain('<h1 class="hero-text">');
   });
 
   it('section node with tag footer renders as footer', () => {

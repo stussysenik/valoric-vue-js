@@ -15,7 +15,9 @@
     "@valoric/generative-loop": "workspace:*",
     "@valoric/design-system": "workspace:*",
     "@valoric/agent-sdk": "workspace:*",
-    "vue": "^3.5.0"
+    "@valoric/shared": "workspace:*",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.0",

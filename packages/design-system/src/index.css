@@ -1,0 +1,39 @@
+:root {
+  --v-bg: #ffffff;
+  --v-bg-subtle: #f8f9fa;
+  --v-bg-elevated: #ffffff;
+  --v-fg: #0f172a;
+  --v-fg-muted: #475569;
+  --v-fg-subtle: #94a3b8;
+  --v-primary: #6366f1;
+  --v-primary-fg: #ffffff;
+  --v-accent: #8b5cf6;
+  --v-border: #e2e8f0;
+  --v-border-strong: #cbd5e1;
+  --v-font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --v-font-mono: ui-monospace, SFMono-Regular, monospace;
+  --v-space-xs: 4px;
+  --v-space-sm: 8px;
+  --v-space-md: 16px;
+  --v-space-lg: 24px;
+  --v-space-xl: 40px;
+  --v-space-2xl: 64px;
+  --v-space-3xl: 96px;
+  --v-radius-sm: 6px;
+  --v-radius-md: 10px;
+  --v-radius-lg: 16px;
+}
+
+[data-theme="dark"] {
+  --v-bg: #0f172a;
+  --v-bg-subtle: #1e293b;
+  --v-bg-elevated: #1e293b;
+  --v-fg: #f1f5f9;
+  --v-fg-muted: #94a3b8;
+  --v-fg-subtle: #64748b;
+  --v-primary: #818cf8;
+  --v-primary-fg: #0f172a;
+  --v-accent: #a78bfa;
+  --v-border: #334155;
+  --v-border-strong: #475569;
+}
