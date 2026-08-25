@@ -252,10 +252,8 @@ onMounted(() => {
 
 .template-section h3,
 .component-section h3 {
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--v-fg-muted);
   margin-bottom: var(--v-space-sm);
 }
@@ -283,8 +281,8 @@ onMounted(() => {
 }
 
 .template-card.active {
-  border-color: var(--v-primary);
-  background: rgba(99, 102, 241, 0.05);
+  border-color: var(--v-fg);
+  background: var(--v-hover);
 }
 
 .tpl-name {
@@ -299,7 +297,7 @@ onMounted(() => {
 
 .tpl-slots {
   font-size: 0.75rem;
-  color: var(--v-primary);
+  color: var(--v-fg-subtle);
   font-weight: 500;
 }
 
@@ -328,9 +326,9 @@ onMounted(() => {
 }
 
 .comp-chip.active {
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
-  border-color: var(--v-primary);
+  background: var(--v-fg);
+  color: var(--v-bg);
+  border-color: var(--v-fg);
 }
 
 .chip-name {
@@ -346,7 +344,7 @@ onMounted(() => {
 }
 
 .comp-chip.active .chip-source {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--v-hover);
 }
 
 .action-section {
@@ -366,27 +364,27 @@ onMounted(() => {
 
 .name-input:focus {
   outline: none;
-  border-color: var(--v-primary);
+  border-color: var(--v-fg);
 }
 
 .compose-btn {
   padding: 10px 24px;
   border: none;
   border-radius: var(--v-radius-md);
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
-  font-weight: 600;
+  background: var(--v-fg);
+  color: var(--v-bg);
+  font-weight: 500;
   font-size: 0.9375rem;
   white-space: nowrap;
-  transition: opacity 0.15s;
+  transition: background-color 0.15s;
 }
 
 .compose-btn:hover:not(:disabled) {
-  opacity: 0.9;
+  background: var(--v-fg-muted);
 }
 
 .compose-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -408,18 +406,17 @@ onMounted(() => {
 }
 
 .action-btn:hover {
-  border-color: var(--v-primary);
-  color: var(--v-primary);
+  background: var(--v-hover);
 }
 
 .action-btn.primary {
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
-  border-color: var(--v-primary);
+  background: var(--v-fg);
+  color: var(--v-bg);
+  border-color: var(--v-fg);
 }
 
 .action-btn.primary:hover {
-  opacity: 0.9;
+  background: var(--v-fg-muted);
 }
 
 .feedback-toast {
@@ -427,12 +424,11 @@ onMounted(() => {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: #0f172a;
-  color: #ffffff;
+  background: var(--v-fg);
+  color: var(--v-bg);
   padding: 8px 16px;
-  border-radius: 20px;
+  border-radius: var(--v-radius-sm);
   font-size: 0.8125rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
   pointer-events: none;
   animation: fadeIn 0.2s ease;
 }
@@ -492,9 +488,10 @@ onMounted(() => {
 .empty-link {
   display: inline-block;
   margin-top: var(--v-space-sm);
-  color: var(--v-primary);
+  color: var(--v-fg);
   font-weight: 500;
   font-size: 0.875rem;
+  text-decoration: underline;
 }
 
 .preview-frame {
@@ -503,7 +500,7 @@ onMounted(() => {
   min-height: 520px;
   border: 1px solid var(--v-border);
   border-radius: var(--v-radius-md);
-  background: #ffffff;
+  background: var(--v-bg);
 }
 
 @media (max-width: 768px) {

@@ -56,7 +56,7 @@ function hoverNode(id: string | null) {
 
 .spatial-box {
   position: absolute;
-  border: 1px dashed rgba(99, 102, 241, 0.4);
+  border: 1px dashed var(--v-border-strong);
   pointer-events: auto;
   cursor: pointer;
   box-sizing: border-box;
@@ -65,14 +65,14 @@ function hoverNode(id: string | null) {
 
 .spatial-box:hover,
 .spatial-box.hovered {
-  border: 1.5px solid #6366f1;
-  background: rgba(99, 102, 241, 0.08);
+  border: 1.5px solid var(--v-fg);
+  background: var(--v-hover);
   z-index: 20;
 }
 
 .spatial-box.selected {
-  border: 2px solid #ec4899;
-  background: rgba(236, 72, 153, 0.12);
+  border: 2px solid var(--v-fg);
+  background: var(--v-pressed);
   z-index: 30;
 }
 
@@ -80,12 +80,12 @@ function hoverNode(id: string | null) {
   position: absolute;
   top: -18px;
   left: 0;
-  background: #0f172a;
-  color: #f8fafc;
+  background: var(--v-fg);
+  color: var(--v-bg);
   font-family: var(--v-font-mono);
   font-size: 0.6875rem;
   padding: 1px 6px;
-  border-radius: 3px;
+  border-radius: var(--v-radius-sm);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -99,6 +99,6 @@ function hoverNode(id: string | null) {
 }
 
 .spatial-box.selected .box-badge {
-  background: #ec4899;
+  background: var(--v-fg);
 }
 </style>

@@ -126,7 +126,7 @@ function displayPrice(tier: (typeof tiers)[number]) {
 
 .header h1 {
   font-size: clamp(2rem, 4vw, 2.5rem);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .header p {
@@ -156,8 +156,8 @@ function displayPrice(tier: (typeof tiers)[number]) {
 }
 
 .billing-toggle button.active {
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
+  background: var(--v-fg);
+  color: var(--v-bg);
 }
 
 .save-badge {
@@ -184,8 +184,7 @@ function displayPrice(tier: (typeof tiers)[number]) {
 }
 
 .tier-card.highlighted {
-  border-color: var(--v-primary);
-  box-shadow: 0 0 0 1px var(--v-primary);
+  border-color: var(--v-border-strong);
 }
 
 .tier-badge {
@@ -215,7 +214,7 @@ function displayPrice(tier: (typeof tiers)[number]) {
 
 .price {
   font-size: 3rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -247,8 +246,7 @@ function displayPrice(tier: (typeof tiers)[number]) {
 }
 
 .check {
-  color: var(--v-primary);
-  font-weight: 700;
+  color: var(--v-fg-subtle);
   flex-shrink: 0;
 }
 

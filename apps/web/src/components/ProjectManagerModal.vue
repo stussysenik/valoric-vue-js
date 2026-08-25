@@ -161,7 +161,6 @@ function saveCustomApiKey() {
   background: var(--v-bg);
   border: 1px solid var(--v-border);
   border-radius: var(--v-radius-lg);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
 
@@ -209,9 +208,9 @@ function saveCustomApiKey() {
 
 .modal-nav button.active {
   background: var(--v-bg);
-  color: var(--v-primary);
+  color: var(--v-fg);
   font-weight: 600;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--v-fg);
 }
 
 .modal-body {
@@ -267,8 +266,8 @@ function saveCustomApiKey() {
 }
 
 .btn.primary {
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
+  background: var(--v-fg);
+  color: var(--v-bg);
 }
 
 .mt {
@@ -293,12 +292,12 @@ function saveCustomApiKey() {
 }
 
 .project-item:hover {
-  border-color: var(--v-primary);
+  border-color: var(--v-border-strong);
 }
 
 .project-item.current {
-  background: rgba(99, 102, 241, 0.08);
-  border-color: var(--v-primary);
+  background: var(--v-hover);
+  border-color: var(--v-border-strong);
 }
 
 .p-name {
@@ -314,10 +313,10 @@ function saveCustomApiKey() {
 .active-badge {
   font-size: 0.75rem;
   padding: 2px 8px;
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
-  border-radius: 12px;
-  font-weight: 600;
+  background: var(--v-fg);
+  color: var(--v-bg);
+  border-radius: 999px;
+  font-weight: 500;
 }
 
 .card-info {
@@ -337,10 +336,10 @@ function saveCustomApiKey() {
 
 .tier-pill {
   padding: 2px 8px;
-  border-radius: 4px;
-  background: #10b981;
-  color: #ffffff;
-  font-weight: 700;
+  border-radius: var(--v-radius-sm);
+  background: var(--v-fg);
+  color: var(--v-bg);
+  font-weight: 500;
   font-size: 0.75rem;
 }
 
@@ -354,8 +353,8 @@ function saveCustomApiKey() {
 
 .metric-num {
   font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--v-primary);
+  font-weight: 600;
+  color: var(--v-fg);
   font-family: var(--v-font-mono);
 }
 

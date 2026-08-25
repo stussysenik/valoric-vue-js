@@ -250,8 +250,8 @@ const renderedHtml = computed(() => {
 }
 
 .viewport-toggle button.active {
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
+  background: var(--v-fg);
+  color: var(--v-bg);
 }
 
 .viewport-width {
@@ -284,7 +284,6 @@ const renderedHtml = computed(() => {
   background: var(--v-bg);
   color: var(--v-fg);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .preview-stage {
@@ -303,7 +302,6 @@ const renderedHtml = computed(() => {
   min-height: 520px;
   max-width: 100%;
   transition: width 0.2s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .preview-frame {
@@ -312,7 +310,7 @@ const renderedHtml = computed(() => {
   min-height: 520px;
   border: 1px solid var(--v-border);
   border-radius: var(--v-radius-md);
-  background: #ffffff;
+  background: var(--v-bg);
   display: block;
 }
 
@@ -398,7 +396,11 @@ const renderedHtml = computed(() => {
 }
 
 .state-overlay.error {
-  color: #dc2626;
+  color: var(--v-fg);
+  background: color-mix(in srgb, var(--v-primary) 6%, var(--v-bg));
+  border: 1px solid color-mix(in srgb, var(--v-primary) 20%, var(--v-border));
+  border-radius: var(--v-radius-sm);
+  padding: var(--v-space-md);
 }
 
 .spinner {

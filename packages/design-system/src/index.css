@@ -1,17 +1,41 @@
+/* ============================================================
+   Valoric — Scandinavian design system
+   Neutral black-and-white foundation. Intermediate tones are
+   alpha-black over white — never tinted warm/cool grays.
+   One brand accent (indigo) used sparingly for primary action.
+   ============================================================ */
+
 :root {
+  /* Canvas + surfaces */
   --v-bg: #ffffff;
-  --v-bg-subtle: #f8f9fa;
+  --v-bg-subtle: #ffffff;
   --v-bg-elevated: #ffffff;
-  --v-fg: #0f172a;
-  --v-fg-muted: #475569;
-  --v-fg-subtle: #94a3b8;
-  --v-primary: #6366f1;
+
+  /* Ink ladder (alpha-black) */
+  --v-fg: #000000;
+  --v-fg-muted: rgb(0 0 0 / 64%);
+  --v-fg-subtle: rgb(0 0 0 / 44%);
+
+  /* Brand accent — primary action only */
+  --v-primary: #4f46e5;
   --v-primary-fg: #ffffff;
-  --v-accent: #8b5cf6;
-  --v-border: #e2e8f0;
-  --v-border-strong: #cbd5e1;
-  --v-font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Borders + structure */
+  --v-border: rgb(0 0 0 / 10%);
+  --v-border-strong: rgb(0 0 0 / 18%);
+
+  /* Interaction fills */
+  --v-hover: rgb(0 0 0 / 5%);
+  --v-pressed: rgb(0 0 0 / 9%);
+
+  /* Chapter rhythm fill */
+  --v-bg-chapter: rgb(0 0 0 / 4%);
+
+  /* Typography */
+  --v-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --v-font-mono: ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing — 8px rhythm */
   --v-space-xs: 4px;
   --v-space-sm: 8px;
   --v-space-md: 16px;
@@ -19,21 +43,33 @@
   --v-space-xl: 40px;
   --v-space-2xl: 64px;
   --v-space-3xl: 96px;
+
+  /* Radii — restrained */
   --v-radius-sm: 6px;
-  --v-radius-md: 10px;
-  --v-radius-lg: 16px;
+  --v-radius-md: 8px;
+  --v-radius-lg: 12px;
 }
 
 [data-theme="dark"] {
-  --v-bg: #0f172a;
-  --v-bg-subtle: #1e293b;
-  --v-bg-elevated: #1e293b;
-  --v-fg: #f1f5f9;
-  --v-fg-muted: #94a3b8;
-  --v-fg-subtle: #64748b;
+  /* Near-black canvas, no tint */
+  --v-bg: #0a0a0a;
+  --v-bg-subtle: #0a0a0a;
+  --v-bg-elevated: #0a0a0a;
+
+  /* Ink ladder — inverted, re-measured for dark canvas */
+  --v-fg: #ffffff;
+  --v-fg-muted: rgb(255 255 255 / 56%);
+  --v-fg-subtle: rgb(255 255 255 / 36%);
+
+  /* Accent lifts for dark */
   --v-primary: #818cf8;
-  --v-primary-fg: #0f172a;
-  --v-accent: #a78bfa;
-  --v-border: #334155;
-  --v-border-strong: #475569;
+  --v-primary-fg: #0a0a0a;
+
+  --v-border: rgb(255 255 255 / 12%);
+  --v-border-strong: rgb(255 255 255 / 20%);
+
+  --v-hover: rgb(255 255 255 / 9%);
+  --v-pressed: rgb(255 255 255 / 14%);
+
+  --v-bg-chapter: rgb(255 255 255 / 5%);
 }

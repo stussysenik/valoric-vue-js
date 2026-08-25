@@ -178,9 +178,9 @@ const selectedNode = computed(() => {
 .badge {
   font-size: 0.75rem;
   padding: 2px 8px;
-  border-radius: 12px;
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
+  border-radius: 999px;
+  background: var(--v-fg);
+  color: var(--v-bg);
   font-weight: 500;
 }
 
@@ -204,16 +204,16 @@ const selectedNode = computed(() => {
 
 .node-row:hover,
 .node-row.hovered {
-  background: rgba(99, 102, 241, 0.08);
+  background: var(--v-hover);
 }
 
 .node-row.active {
-  background: rgba(99, 102, 241, 0.15);
+  background: var(--v-pressed);
   font-weight: 600;
 }
 
 .node-tag {
-  color: #d97706;
+  color: var(--v-fg-muted);
   font-family: var(--v-font-mono);
 }
 
@@ -260,9 +260,7 @@ const selectedNode = computed(() => {
 .detail-label {
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
   color: var(--v-fg-muted);
-  letter-spacing: 0.05em;
 }
 
 .detail-val {

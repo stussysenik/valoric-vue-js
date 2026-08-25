@@ -56,6 +56,9 @@ importers:
       '@valoric/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
+      '@valoric/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       vue:
         specifier: ^3.5.0
         version: 3.5.41(typescript@5.9.3)

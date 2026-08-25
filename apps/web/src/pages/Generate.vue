@@ -94,7 +94,7 @@ const currentProjectName = computed(() =>
           <span class="change-link">Switch</span>
         </div>
         <button class="settings-btn" @click="showProjectModal = true" title="Manage Projects & Cerebras API">
-          ⚙ Workspace
+          Workspace
         </button>
       </div>
 
@@ -125,7 +125,7 @@ const currentProjectName = computed(() =>
             :disabled="store.isGenerating"
           />
           <button type="submit" class="refine-btn" :disabled="!canRefine">
-            ✨ Refine
+            Refine
           </button>
         </form>
         <div v-if="store.iterations.length > 1" class="iteration-pills">
@@ -153,7 +153,6 @@ const currentProjectName = computed(() =>
           class="sample-chip"
           @click="selectSample(s.prompt)"
         >
-          <span class="sample-icon">{{ s.label === 'Birthday Tracker' ? '🎂' : s.label === 'Todo App' ? '✅' : '⚡' }}</span>
           {{ s.label }}
         </button>
       </div>
@@ -161,7 +160,7 @@ const currentProjectName = computed(() =>
       <!-- Live Speed & Engine Stats -->
       <div v-if="store.stats" class="stats-card">
         <div class="stats-header">
-          <span class="speed-pill">⚡ {{ store.stats.provider }}</span>
+          <span class="speed-pill">{{ store.stats.provider }}</span>
           <span class="stat-time">{{ store.stats.durationMs }}ms</span>
         </div>
         <div class="stats-meta">
@@ -173,13 +172,13 @@ const currentProjectName = computed(() =>
       <!-- Export & Persistence Actions -->
       <div v-if="store.activeSfc" class="action-bar">
         <button class="action-btn" @click="saveComponent">
-          💾 Save to Project
+          Save to project
         </button>
         <button class="action-btn" @click="copySfc">
-          📋 Copy SFC
+          Copy SFC
         </button>
         <button class="action-btn" @click="downloadVueFile">
-          ⬇ Download .vue
+          Download .vue
         </button>
       </div>
 
@@ -231,29 +230,29 @@ const currentProjectName = computed(() =>
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px;
-  background: var(--v-bg-subtle);
-  border: 1px solid var(--v-border);
-  border-radius: 20px;
-  font-size: 0.75rem;
+  padding: 5px 12px;
+  background: var(--v-bg);
+  border: 1px solid var(--v-border-strong);
+  border-radius: 999px;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.15s;
+  transition: background-color 0.15s;
 }
 
 .active-project-tag:hover {
-  border-color: var(--v-primary);
+  background: var(--v-hover);
 }
 
 .dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--v-fg);
 }
 
 .change-link {
-  color: var(--v-primary);
+  color: var(--v-fg);
   text-decoration: underline;
   margin-left: 4px;
 }
@@ -296,7 +295,7 @@ const currentProjectName = computed(() =>
 
 .prompt-input:focus {
   outline: none;
-  border-color: var(--v-primary);
+  border-color: var(--v-fg);
 }
 
 .prompt-input:disabled {
@@ -307,15 +306,15 @@ const currentProjectName = computed(() =>
   padding: 12px 24px;
   border: none;
   border-radius: var(--v-radius-md);
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
-  font-weight: 600;
+  background: var(--v-fg);
+  color: var(--v-bg);
+  font-weight: 500;
   font-size: 1rem;
-  transition: opacity 0.15s;
+  transition: background-color 0.15s;
 }
 
 .generate-btn:hover:not(:disabled) {
-  opacity: 0.9;
+  background: var(--v-fg-muted);
 }
 
 .generate-btn:disabled {
@@ -359,23 +358,23 @@ const currentProjectName = computed(() =>
 
 .refinement-input:focus {
   outline: none;
-  border-color: var(--v-primary);
+  border-color: var(--v-fg);
 }
 
 .refine-btn {
   padding: 8px 16px;
   border: none;
   border-radius: var(--v-radius-sm);
-  background: var(--v-accent);
-  color: #ffffff;
-  font-weight: 600;
+  background: var(--v-fg);
+  color: var(--v-bg);
+  font-weight: 500;
   font-size: 0.875rem;
   white-space: nowrap;
-  transition: opacity 0.15s;
+  transition: background-color 0.15s;
 }
 
 .refine-btn:hover:not(:disabled) {
-  opacity: 0.85;
+  background: var(--v-fg-muted);
 }
 
 .refine-btn:disabled {
@@ -408,21 +407,22 @@ const currentProjectName = computed(() =>
 }
 
 .iter-pill:hover {
-  border-color: var(--v-primary);
-  color: var(--v-primary);
+  border-color: var(--v-border-strong);
+  color: var(--v-fg);
 }
 
 .iter-pill.active {
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
-  border-color: var(--v-primary);
+  background: var(--v-fg);
+  color: var(--v-bg);
+  border-color: var(--v-fg);
 }
 
 .error-msg {
   padding: var(--v-space-sm) var(--v-space-md);
   border-radius: var(--v-radius-sm);
-  background: #fef2f2;
-  color: #dc2626;
+  background: var(--v-hover);
+  border: 1px solid var(--v-border-strong);
+  color: var(--v-fg);
   font-size: 0.875rem;
 }
 
@@ -481,14 +481,14 @@ const currentProjectName = computed(() =>
 .speed-pill {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--v-primary);
+  color: var(--v-fg);
 }
 
 .stat-time {
   font-family: var(--v-font-mono);
   font-size: 0.75rem;
-  font-weight: 700;
-  color: #10b981;
+  font-weight: 500;
+  color: var(--v-fg-muted);
 }
 
 .stats-meta {
@@ -517,8 +517,8 @@ const currentProjectName = computed(() =>
 }
 
 .action-btn:hover {
-  border-color: var(--v-primary);
-  color: var(--v-primary);
+  border-color: var(--v-border-strong);
+  color: var(--v-fg);
 }
 
 .feedback-toast {
@@ -526,12 +526,11 @@ const currentProjectName = computed(() =>
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: #0f172a;
-  color: #ffffff;
+  background: var(--v-fg);
+  color: var(--v-bg);
   padding: 8px 16px;
-  border-radius: 20px;
+  border-radius: var(--v-radius-sm);
   font-size: 0.8125rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
   pointer-events: none;
   animation: fadeIn 0.2s ease;
 }

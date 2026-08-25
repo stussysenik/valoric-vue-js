@@ -8,7 +8,6 @@ export const tokens = {
     'fg-subtle': 'var(--v-fg-subtle)',
     primary: 'var(--v-primary)',
     'primary-fg': 'var(--v-primary-fg)',
-    accent: 'var(--v-accent)',
     border: 'var(--v-border)',
     'border-strong': 'var(--v-border-strong)',
   },
@@ -53,32 +52,36 @@ export const tokens = {
 export const cssVars = `
 :root {
   --v-bg: #ffffff;
-  --v-bg-subtle: #f8f9fa;
+  --v-bg-subtle: #ffffff;
   --v-bg-elevated: #ffffff;
-  --v-fg: #0f172a;
-  --v-fg-muted: #475569;
-  --v-fg-subtle: #94a3b8;
-  --v-primary: #6366f1;
+  --v-fg: #000000;
+  --v-fg-muted: rgb(0 0 0 / 64%);
+  --v-fg-subtle: rgb(0 0 0 / 44%);
+  --v-primary: #4f46e5;
   --v-primary-fg: #ffffff;
-  --v-accent: #8b5cf6;
-  --v-border: #e2e8f0;
-  --v-border-strong: #cbd5e1;
-  --v-font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --v-border: rgb(0 0 0 / 10%);
+  --v-border-strong: rgb(0 0 0 / 18%);
+  --v-hover: rgb(0 0 0 / 5%);
+  --v-pressed: rgb(0 0 0 / 9%);
+  --v-bg-chapter: rgb(0 0 0 / 4%);
+  --v-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --v-font-mono: ui-monospace, SFMono-Regular, monospace;
 }
 
 [data-theme="dark"] {
-  --v-bg: #0f172a;
-  --v-bg-subtle: #1e293b;
-  --v-bg-elevated: #1e293b;
-  --v-fg: #f1f5f9;
-  --v-fg-muted: #94a3b8;
-  --v-fg-subtle: #64748b;
+  --v-bg: #0a0a0a;
+  --v-bg-subtle: #0a0a0a;
+  --v-bg-elevated: #0a0a0a;
+  --v-fg: #ffffff;
+  --v-fg-muted: rgb(255 255 255 / 56%);
+  --v-fg-subtle: rgb(255 255 255 / 36%);
   --v-primary: #818cf8;
-  --v-primary-fg: #0f172a;
-  --v-accent: #a78bfa;
-  --v-border: #334155;
-  --v-border-strong: #475569;
+  --v-primary-fg: #0a0a0a;
+  --v-border: rgb(255 255 255 / 12%);
+  --v-border-strong: rgb(255 255 255 / 20%);
+  --v-hover: rgb(255 255 255 / 9%);
+  --v-pressed: rgb(255 255 255 / 14%);
+  --v-bg-chapter: rgb(255 255 255 / 5%);
 }
 `;
 

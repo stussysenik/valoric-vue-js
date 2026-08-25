@@ -1,5 +1,7 @@
 @import '@valoric/design-system/src/index.css';
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
 *,
 *::before,
 *::after {
@@ -10,9 +12,10 @@ html {
   font-family: var(--v-font-sans);
   color: var(--v-fg);
   background: var(--v-bg);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -22,7 +25,8 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.15;
+  font-weight: 600;
 }
 
 p {

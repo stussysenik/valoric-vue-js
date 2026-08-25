@@ -37,13 +37,12 @@ defineEmits<{
   z-index: 10;
   background: var(--v-bg);
   border-bottom: 1px solid var(--v-border);
-  backdrop-filter: saturate(180%) blur(8px);
 }
 
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 var(--v-space-md);
+  padding: 0 var(--v-space-lg);
   height: 64px;
   display: flex;
   align-items: center;
@@ -54,32 +53,33 @@ defineEmits<{
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-weight: 600;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--v-primary);
-  color: var(--v-primary-fg);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--v-fg);
+  color: var(--v-bg);
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.875rem;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--v-space-lg);
 }
 
 .nav-links a {
   color: var(--v-fg-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   transition: color 0.15s;
 }
@@ -89,22 +89,33 @@ defineEmits<{
 }
 
 .nav-cta {
-  padding: 8px 16px;
-  border-radius: 8px;
-  background: var(--v-primary);
-  color: var(--v-primary-fg) !important;
-  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--v-fg);
+  color: var(--v-bg) !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.nav-cta:hover {
+  background: var(--v-fg-muted);
+  color: var(--v-bg) !important;
 }
 
 .theme-toggle {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--v-radius-sm);
   border: 1px solid var(--v-border);
   background: var(--v-bg);
   color: var(--v-fg);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   display: grid;
   place-items: center;
+  transition: background-color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--v-hover);
 }
 </style>

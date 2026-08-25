@@ -1,4 +1,4 @@
-import { ref, reactive, computed } from 'vue';
+import { reactive } from 'vue';
 import { App, parse, corpus, Node, composeSection, createSite, addPageToSite, updatePageSections, getNavItems, slugify, Site, Page } from '@valoric/kernel';
 import { emitVue } from '@valoric/emitter-vue';
 import { runGenerativeLoop, generateApp, ProviderKind } from '@valoric/generative-loop';
@@ -43,47 +43,46 @@ export interface IterationRecord {
 class AppState {
   // B2B Workspace & DB
   db = defaultDb;
-  currentUserId = ref('usr_dev_1');
-  currentWorkspace = ref(defaultDb.getWorkspace('ws_valoric_main')!);
-  projects = ref<Project[]>(defaultDb.listProjects('ws_valoric_main'));
-  currentProjectId = ref<string>(defaultDb.listProjects('ws_valoric_main')[0]?.id ?? '');
-  savedComponents = ref<ComponentRecord[]>([]);
+  currentUserId = 'usr_dev_1';
+  currentWorkspace = defaultDb.getWorkspace('ws_valoric_main')!;
+  projects = defaultDb.listProjects('ws_valoric_main');
+  currentProjectId = defaultDb.listProjects('ws_valoric_main')[0]?.id ?? '';
+  savedComponents: ComponentRecord[] = [];
 
   // Component pool — all available components (generated + corpus)
-  componentPool = ref<PoolComponent[]>([]);
+  componentPool: PoolComponent[] = [];
 
   // Section pool — composed sections ready for page assembly
-  sectionPool = ref<ComposedSection[]>([]);
+  sectionPool: ComposedSection[] = [];
 
   // Active site being built
-  activeSite = ref<Site | null>(null);
+  activeSite: Site | null = null;
 
   // Generation & Active Component
-  activePrompt = ref('');
-  isGenerating = ref(false);
-  lastError = ref<string | null>(null);
-  activeApp = ref<App | null>(null);
-  activeSfc = ref<string | null>(null);
-  activeRawBytes = ref<string | null>(null);
-  stats = ref<GenerationStats | null>(null);
+  activePrompt = '';
+  isGenerating = false;
+  lastError: string | null = null;
+  activeApp: App | null = null;
+  activeSfc: string | null = null;
+  activeRawBytes: string | null = null;
+  stats: GenerationStats | null = null;
 
   // Iteration / refinement
-  iterations = ref<IterationRecord[]>([]);
-  iterationMode = ref(false);
+  iterations: IterationRecord[] = [];
+  iterationMode = false;
 
   // Inspector & Viewport
-  activeTab = ref<'preview' | 'teatree' | 'code' | 'ledger'>('preview');
-  viewport = ref<'desktop' | 'tablet' | 'mobile'>('desktop');
-  showSpatialOverlay = ref(true);
-  selectedNodeId = ref<string | null>(null);
-  hoveredNodeId = ref<string | null>(null);
+  activeTab: 'preview' | 'teatree' | 'code' | 'ledger' = 'preview';
+  viewport: 'desktop' | 'tablet' | 'mobile' = 'desktop';
+  showSpatialOverlay = true;
+  selectedNodeId: string | null = null;
+  hoveredNodeId: string | null = null;
 
   // BYOK Settings
-  cerebrasApiKey = ref<string>(
+  cerebrasApiKey: string =
     (import.meta as any).env?.VITE_CEREBRAS_API_KEY ||
-      localStorage.getItem('v-cerebras-key') ||
-      'csk-cd2td3mte5fm2t4w54hntevwd2n3k2mkwjvmnme8xf2w4tvc',
-  );
+    localStorage.getItem('v-cerebras-key') ||
+    'csk-cd2td3mte5fm2t4w54hntevwd2n3k2mkwjvmnme8xf2w4tvc';
 
   constructor() {
     this.refreshComponents();
@@ -100,7 +99,7 @@ class AppState {
       { id: 'corpus-cta', name: 'CTA Banner', nodes: corpus.cta!.children, source: 'corpus', createdAt: Date.now() },
       { id: 'corpus-footer', name: 'Footer Nav', nodes: corpus.footer!.children, source: 'corpus', createdAt: Date.now() },
     ];
-    this.componentPool.value = corpusItems;
+    this.componentPool = corpusItems;
   }
 
   addToComponentPool(name: string, nodes: Node[]): PoolComponent {
@@ -111,12 +110,12 @@ class AppState {
       source: 'generated',
       createdAt: Date.now(),
     };
-    this.componentPool.value = [...this.componentPool.value, pc];
+    this.componentPool = [...this.componentPool, pc];
     return pc;
   }
 
   removeFromComponentPool(id: string) {
-    this.componentPool.value = this.componentPool.value.filter((c) => c.id !== id);
+    this.componentPool = this.componentPool.filter((c) => c.id !== id);
   }
 
   // ---- Section Pool ----
@@ -129,12 +128,12 @@ class AppState {
       sfc,
       createdAt: Date.now(),
     };
-    this.sectionPool.value = [...this.sectionPool.value, cs];
+    this.sectionPool = [...this.sectionPool, cs];
     return cs;
   }
 
   removeFromSectionPool(id: string) {
-    this.sectionPool.value = this.sectionPool.value.filter((s) => s.id !== id);
+    this.sectionPool = this.sectionPool.filter((s) => s.id !== id);
   }
 
   // ---- Site Building ----
@@ -142,7 +141,7 @@ class AppState {
   buildSite(name: string) {
     const result = createSite(name);
     if (!('rule' in result)) {
-      this.activeSite.value = result.site;
+      this.activeSite = result.site;
     }
     return result;
   }
@@ -151,16 +150,16 @@ class AppState {
   private pageSectionNodes = new Map<string, Node[][]>();
 
   assignSectionToPage(pageSlug: string, sectionId: string) {
-    const section = this.sectionPool.value.find((s) => s.id === sectionId);
-    if (!section || !this.activeSite.value) return;
+    const section = this.sectionPool.find((s) => s.id === sectionId);
+    if (!section || !this.activeSite) return;
 
     const existing = this.pageSectionNodes.get(pageSlug) ?? [];
     const updated = [...existing, section.app.children];
     this.pageSectionNodes.set(pageSlug, updated);
 
-    const result = updatePageSections(this.activeSite.value, pageSlug, updated);
+    const result = updatePageSections(this.activeSite, pageSlug, updated);
     if (!('rule' in result)) {
-      this.activeSite.value = result.site;
+      this.activeSite = result.site;
     }
     return result;
   }
@@ -170,34 +169,34 @@ class AppState {
   }
 
   addPageToActiveSite(title: string) {
-    if (!this.activeSite.value) return;
-    const result = addPageToSite(this.activeSite.value, title);
+    if (!this.activeSite) return;
+    const result = addPageToSite(this.activeSite, title);
     if (!('rule' in result)) {
-      this.activeSite.value = result.site;
+      this.activeSite = result.site;
     }
     return result;
   }
 
   getNav() {
-    if (!this.activeSite.value) return [];
-    return getNavItems(this.activeSite.value);
+    if (!this.activeSite) return [];
+    return getNavItems(this.activeSite);
   }
 
   // ---- Viewport & Layout ----
 
   get viewportWidth(): number {
-    if (this.viewport.value === 'mobile') return 375;
-    if (this.viewport.value === 'tablet') return 768;
+    if (this.viewport === 'mobile') return 375;
+    if (this.viewport === 'tablet') return 768;
     return 1280;
   }
 
   get teaTree(): TeaTreeNode | null {
-    if (!this.activeApp.value) return null;
-    return buildTeaTree(this.activeApp.value, this.viewportWidth);
+    if (!this.activeApp) return null;
+    return buildTeaTree(this.activeApp, this.viewportWidth);
   }
 
   get ledgerHistory(): LedgerEvent[] {
-    const comp = this.savedComponents.value.find((c: ComponentRecord) => c.name === 'Current Draft');
+    const comp = this.savedComponents.find((c: ComponentRecord) => c.name === 'Current Draft');
     if (comp) return this.db.getLedger(comp.id);
     return [];
   }
@@ -205,23 +204,23 @@ class AppState {
   // ---- DB Operations ----
 
   refreshProjects() {
-    this.projects.value = this.db.listProjects(this.currentWorkspace.value.id);
-    if (!this.projects.value.some((p: Project) => p.id === this.currentProjectId.value)) {
-      this.currentProjectId.value = this.projects.value[0]?.id ?? '';
+    this.projects = this.db.listProjects(this.currentWorkspace.id);
+    if (!this.projects.some((p: Project) => p.id === this.currentProjectId)) {
+      this.currentProjectId = this.projects[0]?.id ?? '';
     }
     this.refreshComponents();
   }
 
   refreshComponents() {
-    if (!this.currentProjectId.value) {
-      this.savedComponents.value = [];
+    if (!this.currentProjectId) {
+      this.savedComponents = [];
       return;
     }
-    this.savedComponents.value = this.db.listComponents(this.currentProjectId.value);
+    this.savedComponents = this.db.listComponents(this.currentProjectId);
   }
 
   setApiKey(key: string) {
-    this.cerebrasApiKey.value = key.trim();
+    this.cerebrasApiKey = key.trim();
     localStorage.setItem('v-cerebras-key', key.trim());
   }
 
@@ -230,12 +229,12 @@ class AppState {
   loadSample(sampleKey: keyof typeof corpus) {
     const app = corpus[sampleKey];
     if (app) {
-      this.activeApp.value = app;
+      this.activeApp = app;
       const sfc = emitVue(app);
-      this.activeSfc.value = typeof sfc === 'string' ? sfc : null;
-      this.activeRawBytes.value = JSON.stringify(app, null, 2);
-      this.selectedNodeId.value = null;
-      this.lastError.value = null;
+      this.activeSfc = typeof sfc === 'string' ? sfc : null;
+      this.activeRawBytes = JSON.stringify(app, null, 2);
+      this.selectedNodeId = null;
+      this.lastError = null;
     }
   }
 
@@ -245,18 +244,18 @@ class AppState {
    */
   async generate(promptText: string, refinement?: string) {
     if (!promptText.trim() && !refinement) return;
-    this.isGenerating.value = true;
-    this.lastError.value = null;
+    this.isGenerating = true;
+    this.lastError = null;
 
     const effectivePrompt = refinement
-      ? `${this.activePrompt.value} — refinement: ${refinement}`
+      ? `${this.activePrompt} — refinement: ${refinement}`
       : promptText;
-    this.activePrompt.value = effectivePrompt;
+    this.activePrompt = effectivePrompt;
 
     const startTime = performance.now();
 
     try {
-      const apiKey = this.cerebrasApiKey.value || (import.meta as any).env?.VITE_CEREBRAS_API_KEY;
+      const apiKey = this.cerebrasApiKey || (import.meta as any).env?.VITE_CEREBRAS_API_KEY;
 
       const result = await generateApp(
         effectivePrompt,
@@ -269,16 +268,16 @@ class AppState {
         },
         undefined,
         {
-          previousSfc: refinement ? this.activeSfc.value ?? undefined : undefined,
+          previousSfc: refinement ? this.activeSfc ?? undefined : undefined,
           refinement,
         },
       );
 
       const elapsed = Math.round(performance.now() - startTime);
 
-      this.activeSfc.value = result.sfc;
-      this.activeRawBytes.value = result.sfc;
-      this.stats.value = {
+      this.activeSfc = result.sfc;
+      this.activeRawBytes = result.sfc;
+      this.stats = {
         durationMs: elapsed,
         tokensEstimate: Math.round(result.sfc.length / 3.8),
         provider: 'Cerebras Ultra-Fast Cloud',
@@ -288,15 +287,15 @@ class AppState {
 
       // Record usage for billing
       this.db.recordUsage(
-        this.currentWorkspace.value.id,
-        this.stats.value.tokensEstimate,
+        this.currentWorkspace.id,
+        this.stats.tokensEstimate,
         'cerebras',
         'llama-3.3-70b',
       );
 
       // Track iteration
-      this.iterations.value = [
-        ...this.iterations.value,
+      this.iterations = [
+        ...this.iterations,
         {
           id: `iter-${Date.now().toString(36)}`,
           prompt: effectivePrompt,
@@ -305,7 +304,7 @@ class AppState {
           createdAt: Date.now(),
         },
       ];
-      this.iterationMode.value = true;
+      this.iterationMode = true;
 
       // Auto-add to component pool
       this.addToComponentPool(result.appName || effectivePrompt.slice(0, 40), []);
@@ -313,11 +312,11 @@ class AppState {
     } catch (err: any) {
       // Fall back to deterministic generation
       const fallback = this.synthesizeFromPrompt(effectivePrompt);
-      this.activeApp.value = fallback;
+      this.activeApp = fallback;
       const sfc = emitVue(fallback);
-      this.activeSfc.value = typeof sfc === 'string' ? sfc : null;
-      this.activeRawBytes.value = JSON.stringify(fallback, null, 2);
-      this.stats.value = {
+      this.activeSfc = typeof sfc === 'string' ? sfc : null;
+      this.activeRawBytes = JSON.stringify(fallback, null, 2);
+      this.stats = {
         durationMs: Math.round(performance.now() - startTime),
         tokensEstimate: 320,
         provider: 'Valoric Kernel Synthesizer (Instant Fallback)',
@@ -327,7 +326,7 @@ class AppState {
       // Auto-add to pool
       this.addToComponentPool(effectivePrompt.slice(0, 40) || 'Generated Component', fallback.children);
     } finally {
-      this.isGenerating.value = false;
+      this.isGenerating = false;
     }
   }
 
@@ -336,7 +335,7 @@ class AppState {
    * This is the iteration loop — users pay per iteration.
    */
   refine(refinementPrompt: string) {
-    if (!refinementPrompt.trim() || this.isGenerating.value) return;
+    if (!refinementPrompt.trim() || this.isGenerating) return;
     return this.generate('', refinementPrompt);
   }
 
@@ -350,12 +349,12 @@ class AppState {
   }
 
   saveActiveComponent(name = 'Generated Component') {
-    if (!this.activeApp.value || !this.activeSfc.value || !this.currentProjectId.value) return;
+    if (!this.activeApp || !this.activeSfc || !this.currentProjectId) return;
     const comp = this.db.saveComponent(
-      this.currentProjectId.value,
+      this.currentProjectId,
       name,
-      this.activeRawBytes.value || JSON.stringify(this.activeApp.value),
-      this.activeSfc.value,
+      this.activeRawBytes || JSON.stringify(this.activeApp),
+      this.activeSfc,
     );
     this.refreshComponents();
     return comp;
@@ -364,12 +363,12 @@ class AppState {
   // ---- Iteration navigation ----
 
   restoreIteration(iterId: string) {
-    const iter = this.iterations.value.find((i) => i.id === iterId);
+    const iter = this.iterations.find((i) => i.id === iterId);
     if (!iter) return;
-    this.activeSfc.value = iter.sfc;
-    this.activeRawBytes.value = iter.sfc;
-    this.selectedNodeId.value = null;
-    this.lastError.value = null;
+    this.activeSfc = iter.sfc;
+    this.activeRawBytes = iter.sfc;
+    this.selectedNodeId = null;
+    this.lastError = null;
   }
 }
 
